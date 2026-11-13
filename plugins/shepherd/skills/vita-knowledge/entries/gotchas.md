@@ -21,6 +21,11 @@ off-device with the failure reproduced first).
 - Problem: `sceVideodecInitLibrary` after `vglInit` failed `0x80024302` (NO_FREE_PHYSICAL_PAGE).
 - Fix: initialise the decoder library (~6 MiB PHYCONT) before `vglInit`, free it after the clip; measure what vitaGL loses (~10.7 MiB less
   free VRAM estimated).
+- Second part (2026-11, device): the library is not the clip's only need. Opening a clip also needs the decoder's work area in video
+  memory. Taken from vitaGL's own pool (`vglAlloc(..., VGL_MEM_VRAM)`, with 1 MiB alignment) late in a scene, it failed on the device
+  ("no VRAM for the decoder's work area", the clip drawn black) even though vitaGL's pool counted about 32 MiB free: PROBABLE cause,
+  no single free block large enough. A host test that took the area straight from CDRAM passed. Take the work area at a quiet moment
+  (or before `vglInit`, like the library), and make the host draw it from a model of vitaGL's pool, not from free CDRAM.
 
 ### GT-004 -- Process time stops while suspended
 - Status: VERIFIED (failure on device), fix EXPERIMENTAL (EX-005). Category: platform.
@@ -155,3 +160,26 @@ off-device with the failure reproduced first).
   (bytes 16-25) and require bit depth 8 and colour type 3, both in the source tree and in the finished VPK.
 - Limits: the images must also keep their expected sizes (icon0 128x128, bg 840x500, startup 280x158). Not tested here: whether the
   installer also limits the palette size or rejects other PNG chunks.
+
+### GT-020 -- The GPU's copy unit refuses a DXT5 upload whose source is not 16-byte aligned, and vitaGL ignores the refusal
+- Status: the refusal is CONFIRMED (device: the copy call wrapped and its return code logged); that the refusals are the missing and wrong
+  pictures is PROBABLE (it matches every symptom seen on the device, but the pictures have not been matched one by one yet); the fix is
+  EXPERIMENTAL (not built yet). Category: GPU / textures. Runtime: any that uploads compressed textures through vitaGL.
+- Source: maintainers (2026-11); device logs of two walks, one with the newer changes on and one with them off.
+- Problem: vitaGL uploads DXT (S3TC) textures with `sceGxmTransferCopy` from linear to swizzled memory: RAW128 texels for DXT5 (16-byte
+  blocks), RAW64 for DXT1 (8-byte blocks). The source is the next bytes of vitaGL's per-frame circular data pool, and that reservation
+  does no alignment (from vitaGL's binary), so a source can start on an 8-byte boundary. For RAW128 the copy unit then returns
+  `0x805B0005` (SCE_GXM_ERROR_INVALID_ALIGNMENT). vitaGL never checks the return value, so the texture is never written:
+  - texture memory that was fresh stays zero, and a DXT5 block of zeros has alpha 0: the sprite is invisible (characters missing while
+    their separately textured weapons still draw);
+  - texture memory that held another texture keeps those old blocks: a wrong, smeared picture.
+  Seen: 43 refusals in each walk, all RAW128, all sources 8-byte but not 16-byte aligned, destinations aligned; they came in the two
+  load bursts (a scene load and a room's first frame). Retrying the same call is refused again. Waiting for each copy to finish (a
+  fence) cannot help, because a refused copy never runs. Identical counts with the newer changes off: the fault is older than them.
+- Why a host test misses it: an emulated GPU copy that does not check alignment succeeds, so every picture comes out right on the host.
+- Fix / use (EXPERIMENTAL): before a RAW128 copy, if the source address is not 16-byte aligned, move the blocks to a 16-byte-aligned,
+  GPU-mapped staging buffer (or copy the swizzled blocks with the CPU) and copy from there; count every misaligned source and every
+  refusal and log them, so a refused upload is never silent. Make the host emulation refuse misaligned RAW128 (and check RAW64 at 8)
+  sources with the same error, so host tests fail the way the device does.
+- Limits: not tested whether RAW64 sources need 16-byte alignment too (none was seen refused at 8). Uncompressed uploads were not
+  affected here.

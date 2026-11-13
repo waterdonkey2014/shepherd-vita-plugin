@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased -- contributions
+- GT-020 (any runtime, vitaGL): the GPU's copy unit refuses a DXT5 (RAW128) upload whose source is only 8-byte aligned (0x805B0005), and vitaGL ignores it:
+  the texture stays zero (invisible sprites) or keeps another texture's blocks. GT-003 gains a second part: a clip's decoder work area
+  taken late from vitaGL's pool can fail even with the pool mostly free.
 - EX-011 (Flash on RuffleVita, host): size restored art by how big the game really draws it. A texel census over scripted runs, art
   kept at twice natural size where it is drawn bigger, and half-size copies as plain textures picked per draw (GPU-047, GPU-048).
 - GT-018 (any runtime): the Mac's Finder replaces a same-name folder on the card, but VitaShell's paste from a zip merges. So ship a
