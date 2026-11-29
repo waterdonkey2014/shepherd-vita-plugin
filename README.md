@@ -1,13 +1,14 @@
 # Shepherd for PS Vita -- a Claude plugin
 
-PS Vita game-porting knowledge for Claude, from the **Shepherd** project. Shepherd is a free, open-source compatibility layer for the
-PS Vita, in the spirit of Wine / Proton: where Wine stands in for Windows, Shepherd stands in for the Unity engine, so a Unity game's own
-compiled C# runs on the Vita's 32-bit ARM CPU (on a Mono runtime ported to the Vita, drawing through vitaGL). It does not emulate a PC
-processor: Unity's C# ships as portable bytecode, and the game's art is converted to Vita formats when you repack your own copy.
+PS Vita game-porting knowledge for Claude, **across many engines**: the findings of 14 ports (Unity, Unreal 4, Source 2, Frostbite,
+Respawn's Source-derived engine, Stingray, Flash, native recompilation), condensed so your Claude doesn't have to relearn them, and
+looked up by the engine and asset system your game uses (`vita-engine-families`). Nothing in it names a game or carries game data.
 
-This plugin is the trick book that grew up around it: weeks of device runs and the findings of 14 ports across many engines (Unity,
-Unreal 4, Source 2, Frostbite, Respawn's Source-derived engine, Stingray, Flash, native recompilation), condensed so your Claude doesn't
-have to relearn them, and looked up by the engine and asset system your game uses.
+It grew up around the **Shepherd** engine, a free, open-source compatibility layer for the PS Vita in the spirit of Wine / Proton:
+where Wine stands in for Windows, Shepherd stands in for the Unity engine, so a Unity game's own compiled C# runs on the Vita's 32-bit
+ARM CPU (on a Mono runtime ported to the Vita, drawing through vitaGL). It does not emulate a PC processor: Unity's C# ships as portable
+bytecode, and the game's art is converted to Vita formats when you repack your own copy. Ports of games on other engines use the
+knowledge here with their own engine code.
 
 **Version 0.5 -- knowledge by engine family, the Mac + Vita3K bench, the idea catalog, portable tools, and the engine.** The Shepherd engine
 (MIT) is released alongside it, so people porting other games can fill its gaps and send findings back.
