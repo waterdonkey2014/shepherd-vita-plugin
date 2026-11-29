@@ -14,6 +14,7 @@ Look up the file for the topic instead of loading everything:
 | `${CLAUDE_PLUGIN_ROOT}/skills/vita-knowledge/entries/tricks.md` | TR-### | Optimisations that worked, with numbers |
 | `${CLAUDE_PLUGIN_ROOT}/skills/vita-knowledge/entries/failed.md` | FA-### | What did not work, and why -- check before proposing |
 | `${CLAUDE_PLUGIN_ROOT}/skills/vita-knowledge/entries/experimental.md` | EX-### | Built and passing off-device, not yet confirmed on a Vita |
+| `${CLAUDE_PLUGIN_ROOT}/skills/vita-knowledge/entries/bench.md` | BN-### | The Mac + Vita3K test bench: what it can and cannot tell you |
 
 ### Idea catalog (one table row per idea: ID, idea, status, exact?, source / notes)
 Most rows are THEORETICAL -- planned for the Shepherd port, not built. Rows that were built point to their entry above.
@@ -34,6 +35,7 @@ Most rows are THEORETICAL -- planned for the Shepherd port, not built. Rows that
 | `${CLAUDE_PLUGIN_ROOT}/skills/vita-knowledge/catalog/dropped.md` | DROP-### | Ideas dropped and why (mostly tricks that change play or picture) |
 
 Platform-neutral patterns (when a technique helps, when it hurts, how to measure) are in the `optimization-patterns` skill.
+To look entries up by engine and asset system ("has another port worked out this format?"), use the `vita-engine-families` skill.
 
 ## Status labels
 - **VERIFIED**: measured on a real Vita, or a reproducible measurement (named).

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased -- contributions
+- New: `entries/bench.md` (BN-001..BN-010), the Mac + Vita3K test bench, from several ports at once: Vita3K is a smoke bench, never a
+  judge; the vitaGL splash wrap that lets vitaGL apps boot in Vita3K (VERIFIED in Vita3K); the shutdown crash and SIGKILL; files lost on
+  SIGKILL; the ~300K-triangle ceiling; compressed / mipmapped textures are not a device preview.
+- New skill `vita-engine-families`: look entries up by engine, version and asset system, so a port on the same asset system finds what
+  another port already learned. The maintainers' notes from 14 ports move in batch by batch, game-neutral.
 - GT-020 (any runtime, vitaGL): the GPU's copy unit refuses a DXT5 (RAW128) upload whose source is only 8-byte aligned (0x805B0005), and vitaGL ignores it:
   the texture stays zero (invisible sprites) or keeps another texture's blocks. GT-003 gains a second part: a clip's decoder work area
   taken late from vitaGL's pool can fail even with the pool mostly free.
