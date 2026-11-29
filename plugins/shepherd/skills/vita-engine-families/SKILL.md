@@ -26,18 +26,17 @@ audio, levels and code are stored, what reads them, and what the Vita needs inst
   engine name is public knowledge and is the minimum needed for the cross-reference, so it stays.
 
 ## Families
-Entries move in from the maintainers' private notes in batches (about 680 notes from 14 ports, 2026-11). A family with "(batch pending)"
-has notes waiting to be rewritten game-neutral; until then, the general entries apply.
+Imported 2026-11-28 from the maintainers' notes across 14 ports (about 470 entries), game-neutral. Read the family file for your engine,
+then the `Any engine` file, then the numbered entries in `vita-knowledge` (BN-001..BN-010 for the Mac + Vita3K bench).
 
-| Family | Asset systems / versions seen | Entries |
-|---|---|---|
-| Any engine | Vita3K bench, vitaGL, GXM, device facts | BN-001..BN-010; VH, GT, TR, FA, EX entries without a runtime line |
-| Unity (Mono) | 4.5, 5.3, 2017.4, 2019.4 / 2021.3 player data; Mono IL in `Managed/` | the Shepherd engine itself (`shepherd-engine` skill); catalog RT / MEM / ENG / FID rows; older Unity versions (batch pending) |
-| Unity (IL2CPP) | 2019.4, 2021.3 (+ Burst); no IL, native `GameAssembly` | (batch pending): serializer layouts, code rebuild route, PhysX 4.1 |
-| Unreal 4 | 4.25 cooked pak (`.uasset` / `.uexp`), 4.27 IoStore (`.utoc` / `.ucas`) | (batch pending): static / skeletal mesh layouts, packed normals, textures, BuiltData lighting, GAS stats |
-| Source 2 | `.vpk` + compiled resources (`_c`), read with ValveResourceFormat (MIT) | BN-009, BN-010; (batch pending): glTF export, shared vertex buffers, baked poses, matcap |
-| Respawn (Source-derived) | rpak, Squirrel 3 scripts, PE DLLs | BN-009; (batch pending): script VM bring-up, dead-code map, PVS bake |
-| Frostbite | EBX / RES / chunks | (batch pending) |
-| Autodesk Stingray / Bitsquid | bundle archives | (batch pending) |
-| Flash (ActionScript 3) | SWF on RuffleVita | entries marked "Runtime: Flash" in `vita-knowledge` |
-| Native recompilation | 32-bit x86 PE (2000s PC games) | (batch pending): lifting, D3D-era draw rules (e.g. back-face culling) |
+| Family | File | IDs | Entries |
+|---|---|---|---|
+| Any engine (vitaGL, GXM, Vita3K, tooling, audio middleware, process) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/any.md` | ANY-### | 176 |
+| Unity (Mono and IL2CPP, 4.x to 2021.3) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/unity.md` | UNI-### | 174 |
+| Unreal Engine 4 (cooked pak, IoStore) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/unreal.md` | UE-### | 51 |
+| Source 2 (compiled resources) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/source2.md` | S2-### | 6 |
+| Respawn's Source-derived engine (rpak, Squirrel 3) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/respawn-r2.md` | R2-### | 17 |
+| Frostbite (EBX / RES / chunks) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/frostbite.md` | FB-### | 21 |
+| Autodesk Stingray / Bitsquid (bundles) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/stingray.md` | STG-### | 5 |
+| Flash (AS3 on RuffleVita) | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/flash.md` | FL-### | 15 |
+| Native recompilation of 32-bit x86 PC games | `${CLAUDE_PLUGIN_ROOT}/skills/vita-engine-families/families/native-x86.md` | X86-### | 2 |

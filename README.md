@@ -1,9 +1,16 @@
 # Shepherd for PS Vita -- a Claude plugin
 
-PS Vita game-porting knowledge for Claude, from the **Shepherd** project (a from-scratch Unity stand-in engine that runs a modern Unity
-game's own compiled C# on a Mono runtime ported to the Vita). Weeks of device runs, condensed so your Claude doesn't have to relearn them.
+PS Vita game-porting knowledge for Claude, from the **Shepherd** project. Shepherd is a free, open-source compatibility layer for the
+PS Vita, in the spirit of Wine / Proton: where Wine stands in for Windows, Shepherd stands in for the Unity engine, so a Unity game's own
+compiled C# runs on the Vita's 32-bit ARM CPU (on a Mono runtime ported to the Vita, drawing through vitaGL). It does not emulate a PC
+processor: Unity's C# ships as portable bytecode, and the game's art is converted to Vita formats when you repack your own copy.
 
-**Version 0.4 -- knowledge, the idea catalog, portable tools, and the engine.** The Shepherd engine (MIT) is released early alongside it, so people porting other games can fill its gaps and send findings back.
+This plugin is the trick book that grew up around it: weeks of device runs and the findings of 14 ports across many engines (Unity,
+Unreal 4, Source 2, Frostbite, Respawn's Source-derived engine, Stingray, Flash, native recompilation), condensed so your Claude doesn't
+have to relearn them, and looked up by the engine and asset system your game uses.
+
+**Version 0.5 -- knowledge by engine family, the Mac + Vita3K bench, the idea catalog, portable tools, and the engine.** The Shepherd engine
+(MIT) is released alongside it, so people porting other games can fill its gaps and send findings back.
 
 ## What's inside
 | Skill | Use it for |
@@ -13,6 +20,7 @@ game's own compiled C# on a Mono runtime ported to the Vita). Weeks of device ru
 | `vita-measure` | What to log in every device run and how to compare runs honestly |
 | `vita-check-the-checker` | Making off-device tests catch what the device catches |
 | `vita-port-process` | The kit process: fidelity first, parallel tracks, review, integration, device runs |
+| `vita-engine-families` | Look up what other ports learned about YOUR game's engine and asset system (Unity 4.x-2021.3 Mono / IL2CPP, Unreal 4 pak / IoStore, Source 2, Frostbite, Respawn r2, Stingray, Flash, native x86): about 470 game-neutral entries |
 | `vita-knowledge` | The numbered knowledge base (VERIFIED / OBSERVED / EXPERIMENTAL / FAILED entries with evidence) and the idea catalog: ~340 techniques in 12 categories, each labelled with its status and whether it keeps output exact |
 | `vita-tools` | Running the tools below: after a build (imports, package), after a device run (pull logs, numbers, history), adding measurement |
 | `shepherd-engine` | Porting a Unity game with the Shepherd engine: how it works, the order that worked, the hard rules, the first-game seams to fix |

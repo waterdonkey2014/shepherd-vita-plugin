@@ -1,8 +1,8 @@
 {
   "name": "shepherd",
   "displayName": "Shepherd for PS Vita",
-  "version": "0.4.0",
-  "description": "PS Vita game-porting knowledge and tools: verified hardware facts, gotchas, proven optimisations, failed experiments, an idea catalog of ~340 labelled techniques, general optimisation patterns, a test-first porting process, and portable tools (import checker for 0x8002D003 module loads, VPK checker, honest run history, read-only log puller, C measurement header), plus a guide to porting a Unity game with the open-source Shepherd engine.",
+  "version": "0.5.0",
+  "description": "PS Vita game-porting knowledge and tools for Shepherd, the free open-source Wine/Proton-style layer that runs a Unity game's own C# on the Vita's 32-bit ARM CPU: measured hardware facts, gotchas, proven tricks, failed experiments, a Mac + Vita3K bench guide, ~470 entries looked up by engine and asset system (Unity, Unreal 4, Source 2, Frostbite, Respawn r2, Stingray, Flash, native x86), an idea catalog of ~340 techniques, portable tools, and a guide to porting a Unity game with the Shepherd engine.",
   "author": {
     "name": "NOVA"
   },

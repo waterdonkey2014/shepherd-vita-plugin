@@ -3,12 +3,12 @@
   "owner": {
     "name": "NOVA"
   },
-  "description": "PS Vita porting knowledge and tools from the Shepherd project: measured hardware facts, gotchas, proven tricks, an idea catalog and build / log tools for Claude.",
+  "description": "PS Vita porting knowledge and tools for Shepherd, the free open-source Wine/Proton-style layer that runs a Unity game's own C# on the Vita's 32-bit ARM CPU: hardware facts, gotchas, proven tricks, failed experiments, ~470 entries by engine and asset system, a Vita3K bench guide, tools.",
   "plugins": [
     {
       "name": "shepherd",
       "source": "./plugins/shepherd",
-      "description": "PS Vita game-porting knowledge and tools for Claude: verified hardware facts, gotchas that cost device runs, proven optimisations, failed experiments, an idea catalog, a test-first porting process, and build / log tools.",
+      "description": "PS Vita porting knowledge and tools for Shepherd, the free open-source Wine/Proton-style layer that runs a Unity game's own C# on the Vita's 32-bit ARM CPU: hardware facts, gotchas, proven tricks, failed experiments, ~470 entries by engine and asset system, a Vita3K bench guide, tools.",
       "category": "game-development",
       "tags": [
         "ps-vita",

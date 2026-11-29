@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased -- contributions
+- 0.5.0: about 470 entries from 14 ports imported game-neutral into `vita-engine-families/families/` (one file per engine family:
+  any, Unity, Unreal 4, Source 2, Respawn r2, Frostbite, Stingray, Flash, native x86). Statuses say where each was seen; nothing since
+  2026-11-25 ran on a real Vita. Notes that named a game, or touched keys, decryption or community multiplayer projects, were held back.
+  README and manifest now describe Shepherd as a Wine / Proton-style layer for Unity games on the Vita's 32-bit ARM CPU.
 - New: `entries/bench.md` (BN-001..BN-010), the Mac + Vita3K test bench, from several ports at once: Vita3K is a smoke bench, never a
   judge; the vitaGL splash wrap that lets vitaGL apps boot in Vita3K (VERIFIED in Vita3K); the shutdown crash and SIGKILL; files lost on
   SIGKILL; the ~300K-triangle ceiling; compressed / mipmapped textures are not a device preview.
